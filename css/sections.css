@@ -1099,3 +1099,21 @@ a.role__inner:hover .role__org {
 
 .contact-link:hover { background: var(--raise); }
 .contact-link:hover .contact-link__arrow { color: var(--accent); translate: 3px 0; }
+
+/* =========================================================================
+   Desktop: one wide column, so short blocks spread sideways
+   ========================================================================= */
+@media (min-width: 1024px) {
+  .prose { max-width: none; }
+  .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .numbers__item + .numbers__item { border-top: 0; border-left: 1px solid var(--line); }
+  .run-milestones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cert-grid:has(> :first-child:nth-last-child(5)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cert-grid > .cert:nth-last-child(5):first-child,
+  .cert-grid > .cert:nth-last-child(5):first-child + .cert { grid-column: span 3; }
+  .cert-grid > .cert:nth-last-child(5):first-child ~ .cert:nth-child(n + 3) { grid-column: span 2; }
+
+  .contact__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact__links li:nth-child(-n + 3) { border-top: 0; }
+  .contact__links li:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line); }
+}

@@ -387,24 +387,16 @@
   .hero__cycle { min-height: 1.6em; }
   .hero__actions { display: flex; flex-wrap: wrap; }
   .frame__img { height: 90%; }
-  .hero__title { font-size: clamp(2.625rem, 3.5vw, 3.75rem); }
 }
 
-@media (min-width: 600px) and (max-width: 1239px) {
-  .hero__title { font-size: clamp(2.75rem, 7vw, 4.75rem); }
+@media (min-width: 600px) {
+  .hero__title { font-size: clamp(2.75rem, 7vw, 5rem); }
 }
 
-@media (min-width: 1240px) and (max-width: 1399px) {
-  .hero__title { font-size: 2.5rem; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr) 112px; gap: 14px; padding: 18px; }
-  .hero__info,
-  .hero__boot { font-size: 0.6875rem; }
+@media (min-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) 168px; gap: 32px; padding: 32px; }
 }
 
-@media (min-width: 1240px) and (max-width: 1339px) {
-  .hero__boot { font-size: 0.625rem; }
-  .hero__actions { display: grid; }
-}
 
 /* =========================================================================
    Selected projects
@@ -672,9 +664,6 @@
   }
 }
 
-@media (min-width: 1240px) and (max-width: 1479px) {
-  .techstack__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 
 /* =========================================================================
    Case studies
@@ -805,9 +794,6 @@
   }
 }
 
-@media (min-width: 1240px) and (max-width: 1399px) {
-  .case-row { grid-template-columns: 20px 108px minmax(0, 1fr) 100px 26px; gap: 12px; }
-}
 
 /* =========================================================================
    Skills count, services, tools
