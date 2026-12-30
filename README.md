@@ -1,0 +1,59 @@
+# Tariful Hoque — Portfolio
+
+Personal portfolio of **Tariful Hoque**: CSE graduate (East West University, Dhaka) and IT Intern in the AI Integration & Cybersecurity wing at YSSE, working across AI-driven full-stack development, machine learning and UI/UX.
+
+**Live site:** <https://myupdatedpersonalportfoloiwebsite.netlify.app/>
+
+## What's inside
+
+- **Hero** with a live radar, a typing "currently…" line, a particle field and a public visit counter.
+- **About** and **Skills**, where each skill links to the project or internship that used it.
+- **Projects:** Air Quality Prediction (featured), MessMate BD, Beporowa, AgriCycle, DocuSense RAG, CareerPilot AI, EcoBin 2.0, Pulse and smaller work.
+- **Experience:** YSSE internship with its assignments, capstone research and club volunteering.
+- **Co-curricular:** race certificates with pace bars.
+- **Gallery** of 20 photos with category filters, captions and a keyboard / swipe lightbox.
+- **3D Forest Walk** (`experience.html`): a scroll-driven Three.js walk through the same content, with an avatar, subtitles, sound and a card version for devices without WebGL.
+
+## Stack
+
+Plain **HTML, CSS and vanilla JavaScript (ES modules)**. No framework, no build step, no npm.
+
+| Path | What it does |
+|---|---|
+| `index.html` | Page shell, SEO / Open Graph tags, icons, contact form |
+| `experience.html` | The 3D Forest Walk page |
+| `js/data/` | **All content** (profile, skills, projects, experience, education, achievements, co-curricular) |
+| `js/components/` | Small render functions that turn the data into markup |
+| `js/motion/` | Reveals, scroll and pointer effects, radar and typing effects |
+| `js/walk/` | The 3D walk: scene, avatar, boat, audio, script |
+| `css/` | `base`, `layout`, `components`, `sections`, `cocurricular`, `motion`, `sonar`, `walk` |
+
+External resources: Google Fonts, Three.js r160 from jsDelivr (3D page only) and the free Abacus API (visit counter).
+
+## Run locally
+
+ES modules need a web server, so double-clicking `index.html` will not work.
+
+```bash
+git clone https://github.com/tariful-hoque-dev/tariful-portfolio.git
+cd tariful-portfolio
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+## Updating content
+
+Edit the files in `js/data/` and reload the page. Gallery photos go in `assets/img/gallery/` as `name.webp` plus `name-thumb.webp`, with one entry in `js/data/achievements.js`.
+
+## Deploy
+
+It is a static site: no build command, and the output folder is the repository root. `netlify.toml` and `vercel.json` hold the security headers and caching for each host.
+
+## Accessibility
+
+Semantic landmarks, a skip link, visible focus styles, labelled form fields and keyboard-operable menu, filters and photo viewer. `prefers-reduced-motion` is respected.
+
+---
+
+© 2026 Tariful Hoque

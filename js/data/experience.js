@@ -1,0 +1,90 @@
+// Experience timeline. Sources: LinkedIn (Experience + Volunteering), the
+// YSSE internship log, the CSE400C capstone and the GitHub repositories.
+
+export const experience = [
+  {
+    period: 'Sep 2026 – Present',
+    type: 'Internship',
+    current: true,
+    title: 'IT Intern, AI Integration & Cybersecurity Wing',
+    org: 'Youth School for Social Entrepreneurs (YSSE)',
+    summary: 'An 18-week remote IT internship. Each week brings a wing class, a hands-on assignment with a written report, department meetings and YSSE sessions, all recorded week by week in my internship portfolio.',
+    stats: [
+      { value: '18', label: 'week internship' },
+      { value: '7', label: 'assignments completed' },
+      { value: '44', label: 'activities logged in the first 6 weeks' },
+      { value: 'Oct 2026', label: 'Intern of the Month, IT Department' },
+    ],
+    portal: {
+      kicker: 'The full internship log',
+      title: 'Internship Portfolio',
+      text: 'Every class, meeting and live session, the weekly update decks and the complete write-up of each assignment.',
+      href: 'https://internshipportfoloi1.netlify.app/',
+      url: 'internshipportfoloi1.netlify.app',
+    },
+    links: [
+      { label: 'Week-by-week journey', href: 'https://internshipportfoloi1.netlify.app/#journey', icon: 'arrow-up-right' },
+      { label: 'All assignments', href: 'https://internshipportfoloi1.netlify.app/#assignment', icon: 'arrow-up-right' },
+      { label: 'Jachai fact-checking app', href: 'https://jachaiappfinal.netlify.app/', icon: 'arrow-up-right' },
+    ],
+    points: [
+      'Named Intern of the Month for October 2026 in the IT Department',
+      'Build and present the wing\'s weekly update deck at departmental meetings, and served as team leader for the Week 5 update',
+      'Worked on Jachai, an AI Fake News Hub on Google Sheets, Forms, Apps Script and Data Studio, extended across Assignments 05, 06 and 07',
+      'IT department training in data, web content, practical cybersecurity (CyberBuild) and Google Sheets',
+    ],
+    workTitle: 'Assignments, one by one',
+    work: [
+      { code: 'A01', title: 'AI Concepts & Token Cost', text: 'Measured how the same prompt costs more in Bangla than in English: 647 vs 360 tokens.', href: 'https://internshipportfoloi1.netlify.app/#a1' },
+      { code: 'A02', title: 'AI Tool Exploration', text: 'Scored five AI assistants on seven criteria, with budget checks and a retest.', href: 'https://internshipportfoloi1.netlify.app/#a2' },
+      { code: 'A03', title: 'AI + Cybersecurity Basics', text: '11 ranked risks, a 34-item security checklist and a 12-test plan for a recruitment portal.', href: 'https://internshipportfoloi1.netlify.app/#a3' },
+      { code: 'A04', title: 'Prompt Engineering Basics', text: 'Seven prompts tested on 15 reviews against an answer key and a 30-point rubric.', href: 'https://internshipportfoloi1.netlify.app/#a4' },
+      { code: 'A05', title: 'AI Fake News Hub', text: '63 claims investigated, with citation and bias checks, on the Jachai platform.', href: 'https://internshipportfoloi1.netlify.app/#a5' },
+      { code: 'A06', title: 'AI + Human Fact-Checking', text: '50 claims from five real news articles checked against 41 sources and 101 evidence records.', href: 'https://internshipportfoloi1.netlify.app/#a6' },
+      { code: 'A07', title: 'AI Classification + Human Review', text: '30 news items classified by three AI tools, then reviewed by a person; 22 test cases on the new module.' },
+    ],
+    tags: ['AI integration', 'AI output verification', 'Prompt engineering', 'Cybersecurity', 'Google Apps Script', 'Data Studio', 'Technical writing', 'Presentation'],
+  },
+  {
+    period: '2026',
+    type: 'Self-directed',
+    title: 'AI & product engineer',
+    org: 'Independent projects',
+    summary: 'Designed, built and shipped software end to end, from problem framing and UI design to testing and deployment.',
+    points: [
+      'Shipped MessMate BD, a multi-tenant Next.js and Supabase platform, and Beporowa, a Bangla-first 3D browser game',
+      'Built DocuSense, a grounded RAG microservice (FastAPI, FAISS, Claude) with anti-hallucination guardrails, 106 tests, Docker and CI',
+      'Shipped AgriCycle, an offline-first Bangla PWA for farmers, plus CareerPilot AI, the EcoBin dashboard and the Pulse tracker',
+      'Labelled rule-based "AI" features honestly as simulated, and documented every project with a README',
+      'Deployed to Netlify, GitHub Pages and Cloudflare',
+    ],
+    tags: ['TypeScript', 'Next.js', 'Supabase', 'Python', 'FastAPI', 'RAG', 'Three.js', 'UI/UX'],
+  },
+  {
+    period: '2025',
+    type: 'Academic research',
+    title: 'Capstone research team member',
+    org: 'East West University · CSE400C',
+    summary: 'Three-person capstone on real-time air-quality prediction for Dhaka, supervised by Dr. Tania Sultana, Department of Computer Science and Engineering.',
+    points: [
+      'Collected 62,188 readings with a low-cost IoT sensor node in Badda and Aftabnagar',
+      'Trained a Random Forest on the US EPA AQI and compared it with LightGBM, KNN and SVM, reporting an honest time-ordered score (R² 0.9933)',
+      'Shipped the model inside a live web dashboard where prediction runs on the user\'s device',
+    ],
+    tags: ['Machine Learning', 'IoT', 'Data Analysis', 'Python'],
+  },
+  {
+    period: '2 years each',
+    type: 'Volunteering',
+    title: 'Club volunteer',
+    org: 'Three campus clubs, East West University',
+    summary: 'Two years each with three clubs, organizing technical events and supporting workshops, runs and outreach.',
+    points: [],
+    tags: [],
+    roles: [
+      { org: 'EWU Robotics Club', text: 'Assisted in organizing technical events and managing team logistics.' },
+      { org: 'Science Club', text: 'Contributed to promoting scientific innovation and to event coordination.' },
+      { org: 'Telecommunication Club', text: 'Participated in workshops and managed communication-based project outreach.' },
+    ],
+  },
+]

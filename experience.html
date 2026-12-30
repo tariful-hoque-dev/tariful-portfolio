@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-walk="loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A Walk with Tarif — Tariful Hoque</title>
+  <meta name="description" content="Walk through a lantern-lit forest with Tarif: a narrated 3D tour of his skills, experience, projects, AI research, races and contact details." />
+  <meta name="theme-color" content="#0b120e" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="A Walk with Tarif — Tariful Hoque" />
+  <meta property="og:description" content="A narrated 3D walk through my portfolio." />
+  <meta property="og:url" content="https://updatedportfoloiwebsite.netlify.app/experience.html" />
+  <meta property="og:image" content="https://updatedportfoloiwebsite.netlify.app/assets/img/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://updatedportfoloiwebsite.netlify.app/experience.html" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" />
+  <link rel="stylesheet" href="css/walk.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/walk/boot.js"></script>
+</head>
+<body>
+  <a class="w-skip" href="index.html">Skip the walk: open the classic portfolio</a>
+
+  <canvas class="w-scene" data-scene aria-label="Tarif walks through a lantern-lit forest and talks about his work."></canvas>
+  <div class="w-vignette" aria-hidden="true"></div>
+  <div class="w-fade" data-fade aria-hidden="true"></div>
+  <div class="w-track" data-track aria-hidden="true"></div>
+
+  <div class="w-ui">
+    <a class="w-brand" href="index.html"><b>Tariful Hoque</b><span>AI-driven full-stack developer</span></a>
+
+    <div class="w-tools" role="group" aria-label="Walk controls">
+      <a class="w-tool w-tool--link" href="index.html">Classic site</a>
+      <button class="w-tool" type="button" data-play aria-label="Play the walk">
+        <svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500-12-7.500Z" /></svg>
+        <svg class="i-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+      </button>
+      <button class="w-tool" type="button" data-replay aria-label="Replay what Tarif said">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500" /></svg>
+      </button>
+      <button class="w-tool" type="button" data-sound aria-label="Sound on">
+        <svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4ZM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" /></svg>
+        <svg class="i-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4ZM16 9.500l5 5M21 9.500l-5 5" /></svg>
+      </button>
+    </div>
+
+    <nav class="w-rail" aria-label="Chapters"><ol data-rail></ol></nav>
+
+    <section class="w-heading" data-heading>
+      <p class="w-eyebrow" data-eyebrow></p>
+      <h2 class="w-title" data-title></h2>
+      <p class="w-lede" data-lede></p>
+    </section>
+    <p class="w-hint" data-hint>Scroll slowly to walk</p>
+
+    <div class="w-hots" data-hots></div>
+    <p class="w-caption" data-caption></p>
+    <p class="w-sr" data-live aria-live="polite"></p>
+
+    <div class="w-pager" role="group" aria-label="Move through the walk">
+      <button type="button" data-prev aria-label="Previous"><span aria-hidden="true">‹</span></button>
+      <output data-count></output>
+      <button type="button" data-next aria-label="Next"><span aria-hidden="true">›</span></button>
+    </div>
+
+    <aside class="w-card" data-card hidden aria-label="Details">
+      <button class="w-card__close" type="button" data-card-close aria-label="Close"><span aria-hidden="true">×</span></button>
+      <p class="w-card__eyebrow" data-card-eyebrow></p>
+      <h2 data-card-title></h2>
+      <p class="w-card__meta" data-card-meta></p>
+      <img data-card-image alt="" loading="lazy" />
+      <p class="w-card__text" data-card-text></p>
+      <ul data-card-points></ul>
+      <div class="w-card__links">
+        <a data-card-live href="#" target="_blank" rel="noopener noreferrer"><span>Open live</span> <i aria-hidden="true">↗</i></a>
+        <a data-card-more href="index.html">Read more</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="w-gate" data-gate aria-labelledby="w-gate-title">
+    <div class="w-gate__inner">
+      <p class="w-gate__eyebrow">A walk with Tarif</p>
+      <h1 id="w-gate-title">Tariful Hoque</h1>
+      <p class="w-gate__role">AI-Driven Full-Stack Developer</p>
+      <div class="w-gate__line" aria-hidden="true"><span data-load-bar></span></div>
+      <p class="w-gate__status" data-load-text role="status">Loading…</p>
+      <div class="w-enter" data-enter hidden>
+        <div class="w-enter__row">
+          <button class="w-btn w-btn--main" type="button" data-enter-sound><span class="w-btn__dot" aria-hidden="true"></span>Enter with sound</button>
+          <button class="w-btn" type="button" data-enter-quiet>Enter quietly</button>
+        </div>
+        <p class="w-enter__note">Headphones help. Scroll slowly, or just let Tarif lead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-plainpage" data-fallback hidden aria-labelledby="w-plain-title">
+    <p class="w-plain__no">A walk with Tarif</p>
+    <h1 id="w-plain-title">Tariful Hoque</h1>
+    <p>Your device can't show the 3D forest, so here is the same walk, stop by stop.</p>
+    <ol class="w-plain-list" data-fallback-list></ol>
+    <a class="w-btn w-btn--main" href="index.html">Open the full portfolio</a>
+  </section>
+
+  <noscript><p>The 3D walk needs JavaScript. Visit the <a href="index.html">classic portfolio</a> instead.</p></noscript>
+</body>
+</html>
