@@ -3,7 +3,7 @@
 
 export const profile = {
   name: 'Tariful Hoque',
-  role: 'AI-Driven Full-Stack Developer · Machine Learning & AI · UI/UX',
+  role: 'AI Engineer & Full-Stack Developer | RAG, ML, Prompt Engineering & AI Integration | Frontend, Backend & Database | AI UI/UX & SQA | Building Real-World Solutions | YSSE | CSE Graduate (East West University)',
   headline: 'CSE Graduate · IT Intern @ YSSE · AI & Cybersecurity',
   location: 'Dhaka, Bangladesh',
   university: 'East West University',

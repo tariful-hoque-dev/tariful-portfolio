@@ -66,8 +66,22 @@
   margin-top: 16px;
   font-family: var(--mono);
   font-size: 0.8125rem;
+  font-weight: 400;
   line-height: 1.6;
+  color: var(--text-2);
+}
+
+.hero__role strong {
+  display: block;
   color: var(--text);
+  margin-bottom: 4px;
+  font-size: 1.125em;
+  font-weight: 500;
+}
+
+/* the bar after the first line would hang at the start of the next one */
+.hero__role strong + i {
+  display: none;
 }
 
 .hero__role i {

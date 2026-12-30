@@ -35,7 +35,7 @@ export const chapters = [
     label: 'Welcome',
     eyebrow: 'Welcome',
     title: profile.name,
-    lede: 'AI-driven full-stack developer. Come for a walk.',
+    lede: 'AI engineer and full-stack developer. Come for a walk.',
     until: [2, -16],
     beats: [
       { text: "Hey, I'm Tarif. Glad you found this place.", gesture: 'wave', cam: 'front' },
