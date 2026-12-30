@@ -109,7 +109,7 @@ export function renderFeatured(el) {
     html`
       <article class="case" id="project-${f.id}" data-glow>
         <div class="case__top">
-          <p class="case__kicker" data-reveal><span class="case__badge">01</span>${f.kicker}</p>
+          <p class="case__kicker" data-reveal><span class="case__badge">${f.index}</span>${f.kicker}</p>
           <h3 class="case__title" data-split="words">${f.title}</h3>
           <p class="case__lede" data-reveal>${f.lede}</p>
         </div>

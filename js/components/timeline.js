@@ -18,6 +18,12 @@ const portal = (p) => html`
     <span class="sr-only"> (opens in a new tab)</span>
   </a>`
 
+const area = (a, i) => html`
+  <li class="role role--area" style="--i:${i}" data-glow>
+    <p class="role__org">${icon(a.icon)}${a.title}</p>
+    <ul class="check-list">${a.points.map((p) => html`<li>${p}</li>`)}</ul>
+  </li>`
+
 const workCard = (w, i) => {
   const inner = html`
     <span class="role__code">${w.code}</span>
@@ -49,6 +55,9 @@ const entry = (e) => html`
         ? html`<ul class="roles">${e.roles.map(
             (r, i) => html`<li class="role" style="--i:${i}" data-glow><p class="role__org">${r.org}</p><p class="role__text">${r.text}</p></li>`,
           )}</ul>`
+        : ''}
+      ${e.areas
+        ? html`<p class="card-label tl-sub">${e.areasTitle}</p><ul class="roles roles--areas">${e.areas.map(area)}</ul>`
         : ''}
       ${e.work
         ? html`<p class="card-label tl-sub">${e.workTitle}</p><ul class="roles roles--work">${e.work.map(workCard)}</ul>`

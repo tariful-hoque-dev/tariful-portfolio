@@ -7,9 +7,11 @@ Personal portfolio of **Tariful Hoque**: CSE graduate (East West University, Dha
 ## What's inside
 
 - **Hero** with a live radar, a typing "currently…" line, a particle field and a public visit counter.
-- **About** and **Skills**, where each skill links to the project or internship that used it.
-- **Projects:** Air Quality Prediction (featured), MessMate BD, Beporowa, AgriCycle, DocuSense RAG, CareerPilot AI, EcoBin 2.0, Pulse and smaller work.
-- **Experience:** YSSE internship with its assignments, capstone research and club volunteering.
+- **Dark and light mode**, dark by default, with the choice saved in the browser.
+- **About** and **Skills**: 142 skills and tools in 11 groups, each with the project, internship or CV entry that backs it.
+- **Projects**, in the order of the CV: ResQNet, Jachai, MessMate BD, Air Quality Prediction (research case study), AgriCycle, TourBuzz BD, Beporowa, and two smaller ones.
+- **Experience:** the YSSE internship by area of work with links to all 13 assignments in the [internship portfolio](https://tariful-internship-portfolio.vercel.app/), the hackathon team lead role, independent products, capstone research and club volunteering.
+- **Achievements** with certificates.
 - **Co-curricular:** race certificates with pace bars.
 - **Gallery** of 20 photos with category filters, captions and a keyboard / swipe lightbox.
 - **3D Forest Walk** (`experience.html`): a scroll-driven Three.js walk through the same content, with an avatar, subtitles, sound and a card version for devices without WebGL.
@@ -26,7 +28,7 @@ Plain **HTML, CSS and vanilla JavaScript (ES modules)**. No framework, no build 
 | `js/components/` | Small render functions that turn the data into markup |
 | `js/motion/` | Reveals, scroll and pointer effects, radar and typing effects |
 | `js/walk/` | The 3D walk: scene, avatar, boat, audio, script |
-| `css/` | `base`, `layout`, `components`, `sections`, `cocurricular`, `motion`, `sonar`, `walk` |
+| `css/` | `base`, `layout`, `components`, `sections`, `cocurricular`, `motion`, `sonar`, `light` (light theme), `walk` |
 
 External resources: Google Fonts, Three.js r160 from jsDelivr (3D page only) and the free Abacus API (visit counter).
 

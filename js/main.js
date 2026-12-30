@@ -1,8 +1,8 @@
 import { renderAbout } from './components/about.js'
 import { renderAchievements } from './components/achievements.js'
-import { renderBuilds, renderMoreWork } from './components/builds.js'
+import { renderBuilds, renderBuildsRest, renderMoreWork } from './components/builds.js'
 import { renderCocurricular } from './components/cocurricular.js'
-import { initContactForm, initCopy } from './components/contact.js'
+import { initContactForm } from './components/contact.js'
 import { renderFeatured } from './components/featured.js'
 import { renderGallery } from './components/gallery.js'
 import { initActiveSection, initMobileMenu } from './components/nav.js'
@@ -15,6 +15,7 @@ import { initIntro, initReveal } from './motion/reveal.js'
 import { initScroll } from './motion/scroll.js'
 import { initScramble, initSplitText } from './motion/text.js'
 import { initCycler, initPing, initRadar, initTilt, initTyper } from './motion/sonar.js'
+import { initTheme } from './lib/theme.js'
 import { initVisits } from './lib/visits.js'
 
 const sections = {
@@ -22,6 +23,7 @@ const sections = {
   skills: renderSkills,
   featured: renderFeatured,
   builds: renderBuilds,
+  'builds-rest': renderBuildsRest,
   'more-work': renderMoreWork,
   experience: renderExperience,
   education: renderEducation,
@@ -35,10 +37,10 @@ $$('[data-mount]').forEach((el) => sections[el.dataset.mount]?.(el))
 $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()))
 
 // 2. Behaviour
+initTheme()
 initMobileMenu()
 initActiveSection()
 initContactForm()
-initCopy()
 initVisits()
 
 // 3. Motion (text is split before reveals are observed)

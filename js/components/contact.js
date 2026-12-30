@@ -90,27 +90,3 @@ export function initContactForm() {
     }
   })
 }
-
-/** "Copy" buttons for the email address. */
-export function initCopy() {
-  $$('[data-copy]').forEach((btn) => {
-    const label = $('[data-copy-label]', btn)
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy)
-        label.textContent = 'Copied'
-        btn.classList.add('is-copied')
-      } catch {
-        label.textContent = 'Press Ctrl+C'
-        const range = document.createRange()
-        range.selectNodeContents(btn.previousElementSibling)
-        getSelection().removeAllRanges()
-        getSelection().addRange(range)
-      }
-      setTimeout(() => {
-        label.textContent = 'Copy'
-        btn.classList.remove('is-copied')
-      }, 2200)
-    })
-  })
-}

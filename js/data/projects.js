@@ -3,9 +3,10 @@
 
 export const featured = {
   id: 'air-quality',
+  index: '04',
   title: 'Air Quality Prediction using Machine Learning & AI',
   shortTitle: 'Air Quality Prediction',
-  kicker: 'Featured · CSE400C capstone · IoT + ML · Live app',
+  kicker: 'Research · CSE400C capstone · IoT + ML · Live app',
   lede: 'A low-cost IoT sensor node, 62,188 real readings from Dhaka, and a Random Forest that predicts the US EPA Air Quality Index. The trained forest is exported to JSON and runs inside a real-time web dashboard, with no server and no API key.',
   facts: [
     {
@@ -49,10 +50,56 @@ export const featured = {
   },
 }
 
+// In the order of the CV. The featured case study (04) sits between the two halves.
 export const builds = [
   {
-    id: 'messmate',
+    id: 'resqnet',
+    index: '01',
+    title: 'ResQNet',
+    kicker: 'Flood rescue platform · Hackathon · Team Lead · Dec 2026',
+    summary: 'A Bangla-first flood rescue app for Bangladesh, built in 36 hours at YSSE INNOVATION 1.0, where I led a 5-member team. Every SOS lands on one map with the most urgent case first, and it still works when the internet is gone.',
+    features: [
+      'SOS from all 64 districts with no login; with no signal, a boat\'s phone scans the QR code and carries the SOS until it finds internet',
+      'Explainable priority score, and a person approves every rescue team before it is sent',
+      'In 20 simulated floods, severe cases waited 44% less than with first come, first served',
+      'Three role panels (user, volunteer, admin) with the role checked on the server and in the database',
+      '427 automated tests, and none of 1,000 reports sent at once to the live server was lost',
+    ],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Leaflet', 'Gemini API', 'Offline-first', 'Vercel'],
+    image: { src: 'assets/img/projects/resqnet.webp', width: 1000, height: 562, alt: 'ResQNet control room in the Drill: cases sorted by priority, a map of Feni and a suggested boat that a person approves' },
+    url: 'resqnet-bd.vercel.app',
+    links: [
+      { label: 'Try the Drill (practice mode)', href: 'https://resqnet-bd.vercel.app/drill', icon: 'arrow-up-right' },
+      { label: 'Test results', href: 'https://resqnet-bd.vercel.app/results', icon: 'activity' },
+      { label: 'Source', href: 'https://github.com/tariful-hoque-dev/group5-ysse-innovation', icon: 'github' },
+    ],
+  },
+  {
+    id: 'jachai',
     index: '02',
+    title: 'Jachai (যাচাই)',
+    shortTitle: 'Jachai',
+    kicker: 'AI fact-checking platform · Nov 2026 – Present',
+    summary: 'A Bangla and English fact-checking hub that I built, tested and secured during my YSSE internship. The AI gives a first opinion with its evidence, and a person always makes the final verdict.',
+    features: [
+      'AI Claim Analyzer on the Gemini API: label, reasons and red flags, with the key kept on the server',
+      'RAG checker that answers only from 89 stored documents and cites a source, or says there is none',
+      'Two TF-IDF and Logistic Regression models that run in the browser: 91% on unseen full Bangla articles, about 68% on new short claims',
+      'Assessed against the OWASP LLM Top 10: 15 risks recorded, all 4 rated High fixed and retested',
+      '34 bugs found and fixed in my own SQA round; 126 automated tests run in GitHub Actions',
+    ],
+    tags: ['JavaScript', 'Node.js', 'Gemini API', 'RAG', 'scikit-learn', 'Vercel Functions', 'GitHub Actions', 'Playwright'],
+    image: { src: 'assets/img/projects/jachai.webp', width: 1000, height: 562, alt: 'Jachai verification dashboard with claim counts, an AI Claim Analyzer box and a verdict share chart' },
+    url: 'jachai-fact-check.vercel.app',
+    links: [
+      { label: 'Live app', href: 'https://jachai-fact-check.vercel.app/', icon: 'arrow-up-right' },
+      { label: 'RAG checker', href: 'https://jachai-fact-check.vercel.app/#/rag', icon: 'arrow-up-right' },
+      { label: 'Source', href: 'https://github.com/LCTarif/jachai-ai-fake-news-hub', icon: 'github' },
+    ],
+  },
+  {
+    id: 'messmate',
+    index: '03',
     title: 'MessMate BD',
     kicker: 'Full-stack platform · Multi-tenant PWA · 2026',
     summary: 'A multi-tenant, Bangla-first platform for Dhaka\'s bachelor messes: meal ordering, a prepaid wallet, bill splitting and month closing, plus housing, a roommate finder and a safety module with SOS and check-ins.',
@@ -72,8 +119,50 @@ export const builds = [
     ],
   },
   {
+    id: 'agricycle',
+    index: '05',
+    title: 'AgriCycle',
+    kicker: 'AgriTech PWA · Sociopreneurs 5.0 finalist · 2026',
+    summary: 'An offline-first, Bangla-first web app for smallholder farmers in Bangladesh: sell crops directly to buyers without middlemen, earn from crop waste instead of burning it, and get rewarded for green farming.',
+    features: [
+      'Farmer–buyer marketplace with listings, search, filters, order tracking and a "you earned more than the middleman" badge',
+      'Waste-recycling matcher that ranks partner units by distance (haversine, optional GPS) and estimates CO₂ saved',
+      'Rule-based Krishi advisor covering 43 topics, built so a real LLM can be plugged in later',
+      'Reached the final round of the YSSE Sociopreneurs Challenge 5.0 as a business idea',
+      'Installable PWA with a service worker, 64 districts, Bangla + English and farmer, buyer and admin roles',
+    ],
+    tags: ['JavaScript', 'PWA', 'Service Worker', 'Chart.js', 'i18n (বাংলা / EN)', 'Netlify'],
+    image: { src: 'assets/img/projects/agricycle.webp', width: 800, height: 500, alt: 'Four AgriCycle phone screens in Bangla: home, marketplace, waste matcher and the advisor chat' },
+    url: 'greencycle-farm.netlify.app',
+    links: [
+      { label: 'Live demo', href: 'https://greencycle-farm.netlify.app/', icon: 'arrow-up-right' },
+      { label: 'Source', href: 'https://github.com/Majortarif/AgriCycle', icon: 'github' },
+    ],
+  },
+  {
+    id: 'tourbuzz',
+    index: '06',
+    title: 'TourBuzz BD',
+    kicker: 'Group travel platform · Full-stack · Dec 2026',
+    summary: 'A travel platform for group trips in Bangladesh: confirm who is really coming, plan the days, split the money fairly and keep families informed along the way.',
+    features: [
+      'All 64 districts and 289 places on a map, with a source link for each place',
+      'Trip room with itinerary, votes, group chat, booking records and a shared-expense ledger',
+      'Safety tools: SOS, live location for a set time and private links for guardians without an account',
+      '78-table PostgreSQL schema with Row Level Security',
+      '575 automated tests run in CI, and saved trip pages open offline',
+    ],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Leaflet', 'PWA', 'Vercel'],
+    image: { src: 'assets/img/projects/tourbuzz.webp', width: 1000, height: 562, alt: 'TourBuzz BD home page with the headline Your next adventure starts together and cards for Sajek Valley, Cox\'s Bazar and Sylhet' },
+    url: 'tourbuzz-bd-five.vercel.app',
+    links: [
+      { label: 'Live app', href: 'https://tourbuzz-bd-five.vercel.app/', icon: 'arrow-up-right' },
+      { label: 'Source', href: 'https://github.com/LCTarif/tourbuzz-bd', icon: 'github' },
+    ],
+  },
+  {
     id: 'beporowa',
-    index: '03',
+    index: '07',
     title: 'Beporowa (বেপরোয়া)',
     shortTitle: 'Beporowa',
     kicker: '3D browser game · Bangla-first · 2026',
@@ -91,123 +180,6 @@ export const builds = [
     links: [
       { label: 'Play the game', href: 'https://beporowa.netlify.app/', icon: 'arrow-up-right' },
       { label: 'Source', href: 'https://github.com/LCTarif/beporowa', icon: 'github' },
-    ],
-  },
-  {
-    id: 'agricycle',
-    index: '04',
-    title: 'AgriCycle',
-    kicker: 'AgriTech PWA · CSE495 · 2026',
-    summary: 'An offline-first, Bangla-first web app for smallholder farmers in Bangladesh: sell crops directly to buyers without middlemen, earn from crop waste instead of burning it, and get rewarded for green farming.',
-    features: [
-      'Farmer–buyer marketplace with listings, search, filters, order tracking and a "you earned more than the middleman" badge',
-      'Waste-recycling matcher that ranks partner units by distance (haversine, optional GPS) and estimates CO₂ saved',
-      'Rule-based Krishi advisor covering 43 topics, built so a real LLM can be plugged in later',
-      'Installable PWA with a service worker, 64 districts, Bangla + English and farmer, buyer and admin roles',
-    ],
-    tags: ['JavaScript', 'PWA', 'Service Worker', 'Chart.js', 'i18n (বাংলা / EN)', 'Netlify'],
-    image: { src: 'assets/img/projects/agricycle.webp', width: 800, height: 500, alt: 'Four AgriCycle phone screens in Bangla: home, marketplace, waste matcher and the advisor chat' },
-    url: 'greencycle-farm.netlify.app',
-    links: [
-      { label: 'Live demo', href: 'https://greencycle-farm.netlify.app/', icon: 'arrow-up-right' },
-      { label: 'Source', href: 'https://github.com/Majortarif/AgriCycle', icon: 'github' },
-    ],
-  },
-  {
-    id: 'docusense',
-    index: '05',
-    title: 'DocuSense RAG',
-    kicker: 'AI engineering · Grounded RAG service · 2026',
-    summary: 'A FastAPI microservice that answers questions only from internal documentation. When the answer is not in the documents it returns one fixed fallback sentence instead of guessing.',
-    features: [
-      'Markdown-aware chunking, local bge-small-en-v1.5 embeddings and exact cosine search in FAISS',
-      'Answers written by Claude with structured JSON output, or an LLM-free extractive mode that needs no key',
-      'Guardrails: prompt-injection screen, similarity gate, citation check and numeric grounding',
-      '106 automated tests, a golden-set evaluation, Docker and GitHub Actions CI',
-    ],
-    tags: ['Python', 'FastAPI', 'FAISS', 'RAG', 'LLM guardrails', 'Docker', 'GitHub Actions'],
-    visual: 'terminal',
-    terminalTitle: 'POST /api/query',
-    // Real request and response from the README (extractive mode).
-    terminal: [
-      '$ curl -X POST localhost:8000/api/query \\',
-      '    -d \'{"question": "What is the policy on',
-      '         database backup retention periods?"}\'',
-      '',
-      '{',
-      '  "answer": "All primary database backups are',
-      '    retained for a rolling period of 30 calendar',
-      '    days. ...",',
-      '  "sources": [{',
-      '    "chunk_id": "chunk_04",',
-      '    "similarity_score": 0.87',
-      '  }],',
-      '  "tokens_used": 0',
-      '}',
-    ],
-    links: [
-      { label: 'Source', href: 'https://github.com/Majortarif/docusense-rag', icon: 'github' },
-    ],
-  },
-  {
-    id: 'careerpilot',
-    index: '06',
-    title: 'CareerPilot AI',
-    kicker: 'Career intelligence · Frontend prototype · 2026',
-    summary: 'A career and skill intelligence workspace: analyse a CV and job descriptions, see skill gaps, follow a 12-week learning roadmap and track applications, all from one connected profile.',
-    features: [
-      'Skill extraction from CVs and job descriptions with required vs. preferred detection',
-      'Skill-gap scoring and a generated 12-week roadmap',
-      'Application tracker with seven statuses, search, filters and analytics',
-      'Rule-based "AI" logic that is deterministic and clearly labelled as simulated',
-    ],
-    tags: ['JavaScript (ES modules)', 'Tailwind CSS', 'Chart.js', 'LocalStorage', '12 pages'],
-    image: { src: 'assets/img/projects/careerpilot.webp', width: 799, height: 499, alt: 'CareerPilot AI dashboard showing career readiness, profile completion, skill gaps and application KPIs' },
-    url: 'majortarif.github.io/CareerPilot-AI',
-    links: [
-      { label: 'Live demo', href: 'https://majortarif.github.io/CareerPilot-AI-AI-Powered-Career-Skill-Intelligence-Platform/', icon: 'arrow-up-right' },
-      { label: 'Source', href: 'https://github.com/Majortarif/CareerPilot-AI-AI-Powered-Career-Skill-Intelligence-Platform', icon: 'github' },
-    ],
-  },
-  {
-    id: 'ecobin',
-    index: '07',
-    title: 'EcoBin 2.0',
-    kicker: 'Smart waste management · Concept + 2026 dashboard',
-    summary: 'An AI-powered smart waste bin concept I led from problem definition to prototype design, with a companion operations dashboard for monitoring bins, analysing waste and planning collection routes.',
-    features: [
-      'Led problem definition, solution planning and execution from concept to prototype',
-      'Dashboard for 48 simulated smart bins: fill level, battery, temperature and waste type',
-      'Waste analytics plus collection routes with a rule-based route-optimization simulator',
-      'Responsive, keyboard-friendly UI with data export, import and reset',
-    ],
-    tags: ['Product design', 'JavaScript', 'Tailwind CSS', 'LocalStorage', 'Cloudflare'],
-    image: { src: 'assets/img/projects/ecobin.webp', width: 800, height: 500, alt: 'EcoBin dashboard listing smart bins with fill levels, waste types and critical status badges' },
-    url: 'icy-leaf-c41a.tariful-ewu.workers.dev',
-    links: [
-      { label: 'Live demo', href: 'https://icy-leaf-c41a.tariful-ewu.workers.dev/', icon: 'arrow-up-right' },
-      { label: 'Source', href: 'https://github.com/Majortarif/ecobin-smart-waste-dashboard', icon: 'github' },
-      { label: 'Concept files', href: 'https://drive.google.com/drive/folders/1W-2s4X11G8-sNc0Ek1QOp7l2QCd51YaW', icon: 'folder' },
-    ],
-  },
-  {
-    id: 'pulse',
-    index: '08',
-    title: 'Pulse',
-    kicker: 'Productivity · Task & habit tracker · 2026',
-    summary: 'An AI-assisted task and habit tracker that goes beyond a to-do list: organise tasks, build streaks, read your own productivity analytics and ask a contextual coach what to do next.',
-    features: [
-      'Tasks with priorities, due dates, search, sorting and filtering',
-      'Habit streaks calculated from real completion dates, not click counts',
-      'Rule-based AI Coach that answers from your current tasks and habits',
-      'Dark and light themes, local persistence, data export and import',
-    ],
-    tags: ['JavaScript', 'Tailwind CSS', 'LocalStorage', 'Netlify'],
-    image: { src: 'assets/img/projects/pulse.webp', width: 800, height: 500, alt: 'Pulse dashboard with total tasks, completion rate, habits and current streak cards above a task list' },
-    url: 'ai-task-habit-tracker.netlify.app',
-    links: [
-      { label: 'Live demo', href: 'https://ai-task-habit-tracker.netlify.app/', icon: 'arrow-up-right' },
-      { label: 'Source', href: 'https://github.com/Majortarif/ai-task-habit-tracker', icon: 'github' },
     ],
   },
 ]
@@ -265,5 +237,5 @@ export const moreWork = [
 
 /** Every project by id, used by the skills "evidence" links. */
 export const projectIndex = Object.fromEntries(
-  [featured, ...builds, ...moreWork].map((p) => [p.id, p.shortTitle || p.title]),
+  [...builds, featured, ...moreWork].map((p) => [p.id, p.shortTitle || p.title]),
 )

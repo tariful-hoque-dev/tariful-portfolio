@@ -2,16 +2,18 @@ import { projectIndex } from '../data/projects.js'
 import { skillGroups } from '../data/skills.js'
 import { $, $$, html, mount } from '../lib/dom.js'
 
-const SOURCES = { ...projectIndex, ysse: 'YSSE internship', cv: 'CV' }
+const SOURCES = { ...projectIndex, ysse: 'YSSE internship', cv: 'CV', earlier: 'Earlier project' }
 
 // Project filter buttons, in the order they appear on the page.
-const FILTERS = ['air-quality', 'messmate', 'beporowa', 'agricycle', 'docusense', 'careerpilot', 'ecobin', 'pulse', 'phonebook', 'ai-ads', 'ysse', 'cv']
+const FILTERS = ['resqnet', 'jachai', 'messmate', 'air-quality', 'agricycle', 'tourbuzz', 'beporowa', 'phonebook', 'ai-ads', 'ysse', 'cv']
 
 const evidenceMarkup = (ids, label = 'Used in') => html`
   <span class="evidence__label">${label}</span>
   ${ids.map((id) =>
     id === 'cv'
       ? html`<span class="evidence__item">Stated on CV</span>`
+      : id === 'earlier'
+        ? html`<span class="evidence__item">${SOURCES[id]}</span>`
       : id === 'ysse'
         ? html`<a class="evidence__item" href="#experience">YSSE internship</a>`
         : html`<a class="evidence__item" href="#project-${id}">${SOURCES[id]}</a>`,

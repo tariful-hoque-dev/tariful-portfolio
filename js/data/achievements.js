@@ -3,10 +3,22 @@
 
 export const milestones = [
   {
+    icon: 'users',
+    value: 'Team Lead',
+    title: 'YSSE INNOVATION 1.0 hackathon',
+    text: 'Led a 5-member team, one from each IT wing, through a 36-hour build of ResQNet, a flood rescue app that is live today.',
+  },
+  {
     icon: 'award',
-    value: '5.00',
-    title: 'Perfect GPA, twice',
-    text: 'GPA 5.00 out of 5.00 in both the Secondary (SSC) and Higher Secondary (HSC) certificates.',
+    value: 'Finalist',
+    title: 'YSSE Sociopreneurs Challenge 5.0',
+    text: 'AgriCycle, my farming business idea, went from the Top 41 to the final round in December 2026.',
+  },
+  {
+    icon: 'shield',
+    value: 'Oct 2026',
+    title: 'Intern of the Month at YSSE',
+    text: 'Named in the IT Department in my first full month, while working in the AI Integration & Cybersecurity wing.',
   },
   {
     icon: 'graduation',
@@ -15,16 +27,16 @@ export const milestones = [
     text: 'Graduated from East West University, Dhaka, with an IoT + machine-learning capstone that ships as a live app.',
   },
   {
-    icon: 'shield',
-    value: 'Oct 2026',
-    title: 'Intern of the Month at YSSE',
-    text: 'Named Intern of the Month in the IT Department while working in the AI Integration & Cybersecurity wing.',
+    icon: 'activity',
+    value: '5.00',
+    title: 'Perfect GPA, twice',
+    text: 'GPA 5.00 out of 5.00 in both the Secondary (SSC, 2018) and Higher Secondary (HSC, 2020) certificates.',
   },
   {
-    icon: 'users',
+    icon: 'presentation',
     value: '3 clubs',
-    title: 'Campus leadership',
-    text: 'Two years each volunteering with the Robotics, Science and Telecommunication clubs.',
+    title: 'Campus volunteering',
+    text: 'Two years each with the Robotics, Science and Telecommunication clubs.',
   },
 ]
 
@@ -40,7 +52,10 @@ export const activities = [
 
 // Add certificates here as { title, issuer, year, href } and a
 // "Certifications" block appears automatically.
-export const certifications = []
+export const certifications = [
+  { title: 'Beyond the Prompt: AI for Smarter Communication · Certificate of Appreciation', issuer: 'YSSE Communication Department', year: 'December 2026', href: 'https://tariful-internship-portfolio.vercel.app/assets/img/certificates/beyond-the-prompt-2026.webp' },
+  { title: 'Content Writing · Certificate of Participation', issuer: 'Youth School for Social Entrepreneurs', year: 'December 2026', href: 'https://tariful-internship-portfolio.vercel.app/assets/docs/certificate-content-writing-2026.pdf' },
+]
 
 export const galleryCategories = [
   { id: 'academic', label: 'Academic' },

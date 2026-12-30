@@ -97,7 +97,7 @@ export function createUI() {
       node.className = 'w-hot'
       if (card.link) {
         node.href = card.link
-        if (card.download) node.setAttribute('download', '')
+        if (card.download) node.setAttribute('download', card.download)
         else if (/^https?:/.test(card.link)) {
           node.target = '_blank'
           node.rel = 'noopener noreferrer'

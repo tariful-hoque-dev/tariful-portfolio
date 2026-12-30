@@ -9,7 +9,7 @@ export const profile = {
   university: 'East West University',
   degree: 'B.Sc. in Computer Science & Engineering',
   email: 'tarifulhoque347@gmail.com',
-  phone: '+880 1410-557842',
+  phones: ['+880 1410-557842', '+880 1725-578425'],
   cv: 'assets/cv/Tariful_Hoque_CV.pdf',
   // Contact form endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Leave empty
   // and the form opens the visitor's email app instead.
@@ -18,8 +18,9 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/tariful-hoque-582321259/',
     github: 'https://github.com/Majortarif',
-    githubGames: 'https://github.com/LCTarif',
-    internship: 'https://internshipportfoloi1.netlify.app/',
+    githubProjects: 'https://github.com/LCTarif',
+    githubTeam: 'https://github.com/tariful-hoque-dev',
+    internship: 'https://tariful-internship-portfolio.vercel.app/',
   },
   languages: [
     { name: 'Bengali', level: 'Native' },
@@ -31,7 +32,7 @@ export const about = {
   story: [
     'I am a Computer Science graduate from East West University who builds AI-driven full-stack web applications, with a strong base in Machine Learning and Data Analysis. I enjoy turning data and technology into practical solutions for real-world problems.',
     'My thesis, Air Quality Prediction using ML & AI, involved building predictive models and making their results interpretable with SHAP, LIME, partial dependence plots (PDP) and permutation-based analysis. Beyond AI and data, I am exploring UI/UX design and digital marketing, and how user experience and communication make digital products better.',
-    'Recently I shipped MessMate BD, a multi-tenant platform for bachelor messes, and Beporowa, a Bangla-first 3D browser game, alongside my IT internship at YSSE, where I was named Intern of the Month for October 2026. I am open to Full-Stack, AI Integration and Software Development roles where I can turn ideas and data into deployed, user-focused products.',
+    'In the last months I shipped Jachai, a fact-checking platform with an AI analyzer, a RAG checker and my own ML models, TourBuzz BD, MessMate BD and the 3D game Beporowa. I also led a 5-member team that built ResQNet, a flood rescue app, in a 36-hour hackathon, all alongside my IT internship at YSSE. I am open to Full-Stack, AI Integration and Software Development roles where I can turn ideas and data into deployed, tested products.',
   ],
 
   // "From problem definition and data understanding through model building,
@@ -40,8 +41,8 @@ export const about = {
     { title: 'Define', text: 'Frame the real problem and what a useful answer looks like.' },
     { title: 'Understand the data', text: 'Collect, explore, clean and prepare the data before modelling.' },
     { title: 'Model', text: 'Build and compare candidate models or retrieval pipelines.' },
-    { title: 'Evaluate', text: 'Test honestly: time-ordered splits, golden sets, guardrails.' },
-    { title: 'Deliver', text: 'Ship a live app or service people can actually use.' },
+    { title: 'Evaluate', text: 'Test honestly: time-ordered splits, unseen data, retests and written limits.' },
+    { title: 'Deliver', text: 'Ship a live app people can actually use, then test, secure and improve it.' },
   ],
 
   // "Core interests", from the profile intro the owner wrote (2026-10-20)
@@ -50,16 +51,17 @@ export const about = {
     'Machine Learning & Artificial Intelligence',
     'Data analysis & data-driven solutions',
     'Explainable AI (XAI)',
-    'Python & data technologies',
+    'RAG and LLM applications',
+    'AI security and software testing',
     'UI/UX design',
   ],
 
   // Real numbers only: all from the project READMEs.
   numbers: [
     { value: 62, suffix: 'K+', label: 'IoT sensor readings in the capstone dataset' },
-    { value: 7, suffix: '', label: 'environmental features modelled' },
-    { value: 7, suffix: '', label: 'live apps deployed on the web' },
-    { value: 664, suffix: '', label: 'automated tests across MessMate BD, Beporowa and DocuSense' },
+    { value: 134, suffix: '', label: 'database tables designed for MessMate BD and TourBuzz BD' },
+    { value: 7, suffix: '', label: 'products live on the web, each with public code' },
+    { value: 1686, suffix: '', label: 'automated tests across ResQNet, Jachai, MessMate BD, TourBuzz BD and Beporowa' },
   ],
 
   beyond: [
@@ -72,8 +74,8 @@ export const about = {
   terminal: [
     { cmd: 'whoami', out: 'tariful-hoque · CSE graduate, East West University' },
     { cmd: 'cat role.txt', out: 'IT Intern · AI Integration & Cybersecurity · YSSE' },
-    { cmd: 'ls ./stack', out: 'typescript  next.js  supabase  python  fastapi  three.js' },
-    { cmd: 'git log --oneline -1', out: 'feat: ship MessMate BD + Beporowa' },
+    { cmd: 'ls ./stack', out: 'typescript  next.js  supabase  python  gemini-api  rag' },
+    { cmd: 'git log --oneline -1', out: 'feat: ship ResQNet, Jachai + TourBuzz BD' },
     { cmd: 'echo $STATUS', out: 'open to full-stack & AI roles · Dhaka, Bangladesh' },
   ],
 }

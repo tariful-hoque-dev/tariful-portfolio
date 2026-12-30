@@ -5,7 +5,7 @@ const certificationBlock = () =>
   certifications.length
     ? html`
         <div class="achv-block" data-reveal>
-          <p class="card-label">Certifications</p>
+          <p class="card-label">Certificates</p>
           <ul class="activity-list">
             ${certifications.map(
               (c) => html`

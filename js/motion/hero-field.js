@@ -1,3 +1,4 @@
+import { isLight } from '../lib/theme.js'
 import { featured } from '../data/projects.js'
 import { $ } from '../lib/dom.js'
 import { clamp, onMotionPreferenceChange, prefersReducedMotion } from '../lib/media.js'
@@ -8,6 +9,11 @@ import { clamp, onMotionPreferenceChange, prefersReducedMotion } from '../lib/me
 
 const LABELS = featured.pipeline.inputs
 const LINK_DIST = 130
+
+const INK = {
+  dark: { accent: '62, 224, 255', dot: '150, 200, 255', label: '190, 236, 255' },
+  light: { accent: '0, 106, 134', dot: '36, 87, 160', label: '0, 72, 92' },
+}
 
 export function initHeroField() {
   const canvas = $('[data-hero-field]')
@@ -62,6 +68,7 @@ export function initHeroField() {
     last = now
     const t = now / 1000
     const [fx, fy] = focusPoint(t)
+    const ink = isLight() ? INK.light : INK.dark
     const radius = clamp(w * 0.17, 150, 250)
 
     ctx.clearRect(0, 0, w, h)
@@ -95,7 +102,7 @@ export function initHeroField() {
         const d = Math.hypot(a.x - b.x, a.y - b.y)
         if (d > LINK_DIST) continue
         const alpha = (1 - d / LINK_DIST) * Math.min(a.focus, b.focus) * 0.75
-        ctx.strokeStyle = `rgba(62, 224, 255, ${alpha.toFixed(3)})`
+        ctx.strokeStyle = `rgba(${ink.accent}, ${alpha.toFixed(3)})`
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
         ctx.lineTo(b.x, b.y)
@@ -106,12 +113,12 @@ export function initHeroField() {
     ctx.font = '500 11px "Geist Mono", ui-monospace, monospace'
     for (const p of particles) {
       const alpha = Math.min(1, p.a + p.focus * 0.6)
-      ctx.fillStyle = p.label ? `rgba(62, 224, 255, ${alpha})` : `rgba(150, 200, 255, ${alpha * 0.8})`
+      ctx.fillStyle = p.label ? `rgba(${ink.accent}, ${alpha})` : `rgba(${ink.dot}, ${alpha * 0.8})`
       ctx.beginPath()
       ctx.arc(p.x, p.y, p.r + p.focus * 0.8, 0, Math.PI * 2)
       ctx.fill()
       if (p.label) {
-        ctx.fillStyle = `rgba(190, 236, 255, ${0.28 + p.focus * 0.65})`
+        ctx.fillStyle = `rgba(${ink.label}, ${0.28 + p.focus * 0.65})`
         ctx.fillText(p.label, p.x + 7, p.y - 7)
       }
     }

@@ -25,6 +25,9 @@ const projectCard = (p) => ({
 })
 
 const [ysse, ...otherRoles] = experience
+const skillCards = ['fullstack', 'ml', 'testing', 'security', 'code'].map((id) => skillGroups.find((g) => g.id === id))
+// one fact from each area of the internship
+const yssePoints = ysse.areas.slice(0, 3).map((a) => a.points[0])
 
 export const chapters = [
   {
@@ -68,14 +71,15 @@ export const chapters = [
     label: 'Skills',
     eyebrow: '02 / Skills',
     title: 'What I carry',
-    lede: 'The tools behind the work, each one used on a real project.',
+    lede: 'The tools behind the work, each one used on real work.',
     until: [-10, -88],
     beats: [
       { text: "Every trail needs the right gear. Here's mine.", gesture: 'open', cam: 'side' },
       { text: 'Next.js, TypeScript and Supabase for the product side.', gesture: 'beat', cam: 'three' },
-      { text: 'Python and machine learning when the problem needs a model.', gesture: 'point', cam: 'front' },
+      { text: 'Python, machine learning and LLMs when the problem needs a model.', say: 'Python, machine learning and language models, when the problem needs a model.', gesture: 'point', cam: 'front' },
+      { text: 'And before I call it done, I test it and I try to break it.', gesture: 'open', cam: 'three' },
     ],
-    cards: skillGroups.slice(0, 5).map((g) => ({
+    cards: skillCards.map((g) => ({
       label: g.title,
       eyebrow: 'Skills',
       title: g.title,
@@ -89,12 +93,13 @@ export const chapters = [
     label: 'Experience',
     eyebrow: '03 / Experience',
     title: 'Where I have worked',
-    lede: 'From campus clubs and a capstone to a real team.',
+    lede: 'An internship, a team I led, and products I shipped.',
     until: [5, -162],
     beats: [
       { text: 'This bridge is where study turned into real work.', gesture: 'beat', cam: 'side' },
-      { text: "Right now I'm an IT Intern at YSSE, in the AI Integration and Cybersecurity wing.", gesture: 'chest', cam: 'deck' },
+      { text: "I'm an IT Intern at YSSE. I build AI features there, and then I test and secure them.", gesture: 'chest', cam: 'deck' },
       { text: 'In October, they named me Intern of the Month.', gesture: 'open', cam: 'front' },
+      { text: 'In December I led a team of five. We built a flood rescue app in 36 hours.', say: 'In December I led a team of five. We built a flood rescue app in thirty six hours.', gesture: 'point', cam: 'three' },
     ],
     cards: [
       {
@@ -102,7 +107,7 @@ export const chapters = [
         eyebrow: ysse.type,
         title: ysse.title,
         meta: `${ysse.org} · ${ysse.period}`,
-        points: ysse.points.slice(0, 3),
+        points: yssePoints,
         href: ysse.portal.href,
         hrefLabel: 'Internship portfolio',
         more: 'index.html#experience',
@@ -112,7 +117,9 @@ export const chapters = [
         eyebrow: role.type,
         title: role.title,
         meta: `${role.org} · ${role.period}`,
+        text: role.points.length ? '' : role.summary,
         points: role.points.slice(0, 3),
+        href: role.links?.[0].href,
         more: 'index.html#experience',
       })),
     ],
@@ -126,18 +133,19 @@ export const chapters = [
     until: [28, -395],
     beats: [
       { text: "Now hop in. The things I've built are waiting on the water.", gesture: 'point', cam: 'back', at: [26, -215] },
-      { text: 'MessMate BD runs a whole bachelor mess, from meals to money.', cam: 'boatBack' },
-      { text: 'Beporowa is a 3D street racer that runs right in your browser.', cam: 'boatFront' },
+      { text: 'ResQNet sends a call for help in a flood, even when the network is gone.', say: 'Res Q Net sends a call for help in a flood, even when the network is gone.', cam: 'boatBack' },
+      { text: 'TourBuzz BD plans a group trip. MessMate BD runs a whole bachelor mess.', say: 'Tour Buzz B D plans a group trip. Mess Mate B D runs a whole bachelor mess.', cam: 'boatFront' },
+      { text: 'And Beporowa is a 3D street racer that runs right in your browser.', cam: 'boatBack' },
       { text: 'Each lantern here is a project. Tap one to look closer.', cam: 'boatBack' },
     ],
-    cards: ['messmate', 'beporowa', 'agricycle', 'careerpilot', 'ecobin', 'pulse'].map((id) => projectCard(build[id])),
+    cards: ['resqnet', 'messmate', 'agricycle', 'tourbuzz', 'beporowa'].map((id) => projectCard(build[id])),
   },
   {
     id: 'research',
     label: 'Research',
     eyebrow: '05 / AI & Research',
     title: 'Where the data leads',
-    lede: 'Machine learning and retrieval, tested honestly.',
+    lede: 'Fact-checking and machine learning, tested honestly.',
     until: [36, -450],
     beats: [
       { text: 'This part of the river matters most to me.', cam: 'falls' },
@@ -145,6 +153,11 @@ export const chapters = [
         text: 'For my capstone, our team trained a model on 62,188 air quality readings from Dhaka.',
         say: 'For my capstone, our team trained a model on more than sixty two thousand air quality readings from Dhaka.',
         cam: 'boatFront',
+      },
+      {
+        text: 'And Jachai checks news claims. It shows its sources, and a person makes the final call.',
+        say: 'And Jaa-chai checks news claims. It shows its sources, and a person makes the final call.',
+        cam: 'boatBack',
       },
     ],
     cards: [
@@ -162,7 +175,7 @@ export const chapters = [
         href: featured.links[0].href,
         more: 'index.html#project-air-quality',
       },
-      projectCard(build.docusense),
+      projectCard(build.jachai),
     ],
   },
   {
@@ -233,11 +246,12 @@ export const chapters = [
       { text: "If you're building something and want a hand, you know where to find me.", gesture: 'wave', cam: 'end', turn: true },
     ],
     cards: [
-      { label: 'Email', link: `mailto:${profile.email}` },
-      { label: 'LinkedIn', link: profile.links.linkedin },
-      { label: 'GitHub', link: profile.links.github },
       { label: 'Internship portfolio', link: profile.links.internship },
-      { label: 'Download CV', link: profile.cv, download: true },
+      { label: 'GitHub', link: profile.links.github },
+      { label: 'LinkedIn', link: profile.links.linkedin },
+      { label: 'Email', link: `mailto:${profile.email}` },
+      { label: 'Call me', link: `tel:${profile.phones[0].replace(/[^+\d]/g, '')}` },
+      { label: 'Download CV', link: profile.cv, download: 'Tariful_Hoque_CV_2026.pdf' },
     ],
   },
 ]

@@ -1,4 +1,4 @@
-import { builds, moreWork } from '../data/projects.js'
+import { builds, featured, moreWork } from '../data/projects.js'
 import { html, icon, iconLink, mount } from '../lib/dom.js'
 
 const browserFrame = (p) => {
@@ -11,7 +11,7 @@ const browserFrame = (p) => {
           <span class="browser__dots"><i></i><i></i><i></i></span>
           <span class="browser__url">${p.url}</span>
         </div>
-        <div class="browser__view">
+        <div class="browser__view ${p.image.width / p.image.height > 1.7 ? 'browser__view--wide' : ''}">
           <img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}"
             loading="lazy" decoding="async" />
         </div>
@@ -38,8 +38,17 @@ const build = (p, i) => html`
     </div>
   </article>`
 
+const before = builds.filter((p) => p.index < featured.index)
+const after = builds.filter((p) => p.index > featured.index)
+
+/** Projects above the featured case study. */
 export function renderBuilds(el) {
-  mount(el, builds.map(build))
+  mount(el, before.map(build))
+}
+
+/** Projects below it. The side of the screenshot keeps alternating. */
+export function renderBuildsRest(el) {
+  mount(el, after.map((p, i) => build(p, i + before.length)))
 }
 
 // ------------------------------------------------------------ smaller work
