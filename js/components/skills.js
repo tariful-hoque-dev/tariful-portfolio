@@ -26,7 +26,7 @@ const groupSources = (group) => {
 }
 
 const row = (group, gi) => html`
-  <div class="skill-row" data-reveal>
+  <div class="skill-row" id="skills-${group.id}" data-reveal>
     <div class="skill-row__head">
       <span class="skill-row__index">${String(gi + 1).padStart(2, '0')}</span>
       <h3 class="skill-row__title">${group.title}</h3>

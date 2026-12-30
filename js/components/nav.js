@@ -59,7 +59,7 @@ export function initMobileMenu() {
 
 /**
  * Marks the nav link for the section in view (aria-current) and slides the
- * indicator pill under it.
+ * underline to it.
  */
 export function initActiveSection() {
   const list = $('[data-nav]')
@@ -92,13 +92,32 @@ export function initActiveSection() {
     moveIndicator(links.find((a) => a.getAttribute('href') === `#${id}`))
   }
 
+  // Some sections sit side by side, so more than one can be in view. A link the
+  // visitor clicked wins while its section is visible; otherwise the last one in.
+  const visible = new Set()
+  let pinned = null
   const io = new IntersectionObserver(
     (entries) => {
+      let latest = null
       entries.forEach((e) => {
-        if (e.isIntersecting) setCurrent(e.target.id)
+        if (e.isIntersecting) {
+          visible.add(e.target.id)
+          latest = e.target.id
+        } else {
+          visible.delete(e.target.id)
+        }
       })
+      if (visible.has(pinned)) setCurrent(pinned)
+      else if (latest) setCurrent(latest)
+      else if (visible.size && !visible.has(current)) setCurrent([...visible].pop())
     },
-    { rootMargin: '-45% 0px -50% 0px' },
+    { rootMargin: '-20% 0px -75% 0px' },
+  )
+  ;[...links, ...mobileLinks].forEach((a) =>
+    a.addEventListener('click', () => {
+      pinned = a.getAttribute('href').slice(1)
+      if (visible.has(pinned)) setCurrent(pinned)
+    }),
   )
   sections.forEach((s) => io.observe(s))
 
@@ -107,9 +126,9 @@ export function initActiveSection() {
   if (hero) {
     new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && e.intersectionRatio > 0.5) setCurrent(null)
+        if (e.isIntersecting) setCurrent(null)
       },
-      { threshold: [0.5] },
+      { threshold: [0.2] },
     ).observe(hero)
   }
 

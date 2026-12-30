@@ -34,6 +34,11 @@ export const featured = {
   tags: ['Python', 'scikit-learn', 'Random Forest', 'LightGBM', 'IoT sensors', 'JavaScript', 'Chart.js', 'US EPA AQI'],
   image: { src: 'assets/img/projects/air-quality.webp', width: 800, height: 500, alt: 'Air quality dashboard with an AQI gauge reading Unhealthy, a Random Forest check and cards for each pollutant' },
   url: 'airqualitypredictionapp.netlify.app',
+  // from the text of this entry; shown in the case-study row
+  highlights: [
+    { value: 'R² 0.9933', label: 'time-ordered hold-out' },
+    { value: '62,188', label: 'sensor readings' },
+  ],
   links: [
     { label: 'Live app', href: 'https://airqualitypredictionapp.netlify.app/', icon: 'arrow-up-right' },
     { label: 'Source', href: 'https://github.com/Majortarif/Air-Quality-Prediction-using-Machine-Learning-and-AI', icon: 'github' },
@@ -134,6 +139,11 @@ export const builds = [
     tags: ['JavaScript', 'PWA', 'Service Worker', 'Chart.js', 'i18n (বাংলা / EN)', 'Netlify'],
     image: { src: 'assets/img/projects/agricycle.webp', width: 800, height: 500, alt: 'Four AgriCycle phone screens in Bangla: home, marketplace, waste matcher and the advisor chat' },
     url: 'greencycle-farm.netlify.app',
+    // from the text of this entry; shown in the case-study row
+    highlights: [
+      { value: '64', label: 'districts' },
+      { value: '43', label: 'advisor topics' },
+    ],
     links: [
       { label: 'Live demo', href: 'https://greencycle-farm.netlify.app/', icon: 'arrow-up-right' },
       { label: 'Source', href: 'https://github.com/Majortarif/AgriCycle', icon: 'github' },
@@ -155,6 +165,11 @@ export const builds = [
     tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Leaflet', 'PWA', 'Vercel'],
     image: { src: 'assets/img/projects/tourbuzz.webp', width: 1000, height: 562, alt: 'TourBuzz BD home page with the headline Your next adventure starts together and cards for Sajek Valley, Cox\'s Bazar and Sylhet' },
     url: 'tourbuzz-bd-five.vercel.app',
+    // from the text of this entry; shown in the case-study row
+    highlights: [
+      { value: '575', label: 'automated tests' },
+      { value: '78', label: 'database tables' },
+    ],
     links: [
       { label: 'Live app', href: 'https://tourbuzz-bd-five.vercel.app/', icon: 'arrow-up-right' },
       { label: 'Source', href: 'https://github.com/LCTarif/tourbuzz-bd', icon: 'github' },
@@ -177,6 +192,11 @@ export const builds = [
     tags: ['TypeScript', 'Three.js', 'WebGL2', 'Rapier physics', 'Web Audio', 'Vite', 'Vitest', 'Netlify Functions'],
     image: { src: 'assets/img/projects/beporowa.webp', width: 800, height: 500, alt: 'Beporowa gameplay: a red car chased by police down a wet neon street at night, with Bangla text on screen' },
     url: 'beporowa.netlify.app',
+    // from the text of this entry; shown in the case-study row
+    highlights: [
+      { value: '279', label: 'automated tests' },
+      { value: '10', label: 'original cars' },
+    ],
     links: [
       { label: 'Play the game', href: 'https://beporowa.netlify.app/', icon: 'arrow-up-right' },
       { label: 'Source', href: 'https://github.com/LCTarif/beporowa', icon: 'github' },

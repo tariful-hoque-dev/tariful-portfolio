@@ -19,7 +19,7 @@ export function renderGallery(el) {
       <ul class="gallery-wall" data-gallery-wall aria-label="Photo gallery">
         ${gallery.map(
           (g, i) => html`
-            <li class="shot" data-cat="${g.cat}" style="--i:${i % 6}" data-reveal>
+            <li class="shot ${g.h > g.w ? 'shot--tall' : ''}" data-cat="${g.cat}" style="--i:${i % 6}" data-reveal>
               <button class="shot__btn" type="button" data-index="${i}" data-cursor="View" data-glow
                 aria-label="${g.caption}: ${g.text} Open photo ${i + 1} of ${gallery.length}">
                 <span class="shot__media" style="--ratio:${(g.w / g.h).toFixed(3)}">

@@ -1,26 +1,19 @@
 /* =========================================================================
-   Motion system
-   One easing family (--ease-out for arrivals, --ease-in-out for travel),
-   three speeds, and staggering through --i / --wi / --ci / --d indexes.
-   Hidden start states only apply when JS is running (.js on <html>).
+   Motion. Hidden start states only apply when JS is running (.js on <html>).
+   Staggering uses --i / --wi / --ci / --d.
    ========================================================================= */
-
-/* ---------------------------------------------------------- page load */
 .js [data-intro] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
 }
 
 .js.is-loaded [data-intro] {
   opacity: 1;
   transform: none;
-  transition:
-    opacity 0.9s ease,
-    transform 1.1s var(--ease-out);
-  transition-delay: calc(var(--d) * 80ms + 150ms);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--d) * 60ms + 100ms);
 }
 
-/* name: characters rise out of a blur, one after another */
 .c {
   display: inline-block;
 }
@@ -28,26 +21,17 @@
 .js [data-intro-split] .c__i {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.35em);
-  filter: blur(12px);
 }
 
+/* the name is typed on, letter by letter */
 .js.is-loaded [data-intro-split] .c__i {
   opacity: 1;
-  transform: none;
-  filter: blur(0);
-  transition:
-    opacity 0.8s ease,
-    transform 1.2s var(--ease-out),
-    filter 0.9s ease;
-  transition-delay: calc(var(--d) * 80ms + var(--ci) * 38ms + 150ms);
+  transition: opacity 0.01s linear;
+  transition-delay: calc(var(--d) * 170ms + var(--ci) * 60ms + 150ms);
 }
 
 .js .site-header {
-  transition:
-    transform 0.9s var(--ease-out),
-    background-color var(--dur) ease,
-    border-color var(--dur) ease;
+  transition: transform 0.6s var(--ease-out);
 }
 
 .js:not(.is-loaded) .site-header {
@@ -56,21 +40,18 @@
 
 .js .hero__field {
   opacity: 0;
-  transition: opacity 2s ease 0.5s;
+  transition: opacity 1.6s ease 0.4s;
 }
 
 .js.is-loaded .hero__field {
   opacity: 1;
 }
 
-/* ---------------------------------------------------------- scroll reveal */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s ease,
-    transform 1.1s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-out), background-color var(--dur) ease, border-color var(--dur) ease;
+  transition-delay: calc(var(--i, 0) * 60ms), calc(var(--i, 0) * 60ms), 0s, 0s;
 }
 
 .js [data-reveal].is-in {
@@ -78,18 +59,10 @@
   transform: none;
 }
 
-/* headings: each word slides up out of its own mask */
 .w {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
   vertical-align: top;
-}
-
-em .w {
-  padding-right: 0.08em;
-  margin-right: -0.08em;
 }
 
 .w__i {
@@ -97,34 +70,57 @@ em .w {
 }
 
 .js [data-split='words'] .w__i {
-  transform: translateY(112%);
+  transform: translateY(105%);
 }
 
 .js [data-split='words'].is-in .w__i {
   transform: none;
-  transition: transform 1.1s var(--ease-out) calc(var(--wi) * 45ms);
+  transition: transform 0.9s var(--ease-out) calc(var(--wi) * 40ms);
 }
 
-/* section label rule draws in */
-.js .section-head .eyebrow__rule {
-  transform: scaleX(0);
-  transition: transform 1s var(--ease-out) 0.2s;
+/* typed terminal rows */
+.js .typer__row {
+  opacity: 0;
 }
 
-.js .section-head.is-in .eyebrow__rule {
-  transform: scaleX(1);
+.typer__row .typer__out {
+  opacity: 0;
 }
 
-/* "How I work" steps light up in order once */
-.bento__process.is-in .process__step {
-  animation: step-lit 1.5s ease;
-  animation-delay: calc(var(--i) * 0.16s + 0.35s);
+.no-js .typer__out,
+.typer__row.is-done .typer__out {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.js .typer__row.is-typing,
+.js .typer__row.is-done {
+  opacity: 1;
+}
+
+.typer__row.is-typing [data-type]::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--accent);
+}
+
+/* a section reached from a link shows where it is */
+.section:target > .section-head .eyebrow {
+  animation: found 1.8s ease;
 }
 
 /* ---------------------------------------------------------- keyframes */
 @keyframes ping {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(1.9); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes click-ping {
+  to { transform: scale(9); opacity: 0; }
 }
 
 @keyframes blink {
@@ -140,48 +136,48 @@ em .w {
   100% { scale: 1.9; opacity: 0; }
 }
 
-@keyframes drift {
-  from { translate: 0 0; }
-  to { translate: -6vmax 5vmax; }
+@keyframes spin {
+  to { rotate: 360deg; }
 }
 
-@keyframes halo {
-  from { scale: 1; opacity: 0.75; }
-  to { scale: 1.06; opacity: 1; }
+@keyframes sonar {
+  0% { scale: 0.04; opacity: 0.9; }
+  70% { opacity: 0.25; }
+  100% { scale: 1; opacity: 0; }
 }
 
-@keyframes scroll-cue {
-  0% { transform: scaleY(0); transform-origin: top; }
-  45% { transform: scaleY(1); transform-origin: top; }
-  55% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+@keyframes blip {
+  0%, 4% { opacity: 1; }
+  45% { opacity: 0.45; }
+  100% { opacity: 0.35; }
 }
 
-@keyframes step-lit {
-  0% { border-color: var(--line); }
-  30% { border-color: var(--accent); background-color: var(--accent-soft); }
-  100% { border-color: var(--line); }
+@keyframes scanline {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(800px); }
 }
 
-@keyframes flow-glow {
-  0%, 22%, 100% { border-color: var(--line); color: var(--text); }
-  8% { border-color: var(--accent-line); color: var(--accent); }
+@keyframes nudge {
+  50% { transform: translateY(4px); }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes ticker {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes bump {
+  30% { color: var(--text); }
+}
+
+@keyframes found {
+  0%, 50% { border-color: var(--accent); background: var(--accent-soft); }
 }
 
 @keyframes fade-in {
   from { opacity: 0; }
 }
 
-@keyframes zoom-in {
-  from { opacity: 0; scale: 0.96; }
-}
-
-/* ---------------------------------------------------------- reduced motion
-   Everything is shown in its final state; nothing moves on its own. */
+/* ---------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -203,28 +199,28 @@ em .w {
   .js [data-split='words'] .w__i {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 
   .js:not(.is-loaded) .site-header {
     transform: none;
   }
 
-  .pipe-edge__base {
-    stroke-dashoffset: 0;
+  .hero__scanline,
+  .radar__pulse {
+    display: none;
   }
 
+  .radar__blip,
   .pipe-node {
     opacity: 1;
     scale: 1;
   }
 
-  .pipe-edge__flow {
-    opacity: 0.5;
+  .pipe-edge__base {
+    stroke-dashoffset: 0;
   }
 
-  .mini .terminal__line {
-    opacity: 1;
-    translate: 0 0;
+  .pipe-edge__flow {
+    opacity: 0.5;
   }
 }

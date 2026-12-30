@@ -6,9 +6,11 @@ import { initContactForm } from './components/contact.js'
 import { renderFeatured } from './components/featured.js'
 import { renderGallery } from './components/gallery.js'
 import { initActiveSection, initMobileMenu } from './components/nav.js'
+import { initSyslog, renderCaseRows, renderPicks, renderServices, renderSkillIndex, renderTechStack, renderTools } from './components/overview.js'
 import { renderSkills } from './components/skills.js'
 import { renderEducation, renderExperience } from './components/timeline.js'
 import { $$ } from './lib/dom.js'
+import { initGlobe } from './motion/globe.js'
 import { initHeroField } from './motion/hero-field.js'
 import { initCursor, initGlow, initMagnetic } from './motion/pointer.js'
 import { initIntro, initReveal } from './motion/reveal.js'
@@ -19,6 +21,12 @@ import { initTheme } from './lib/theme.js'
 import { initVisits } from './lib/visits.js'
 
 const sections = {
+  picks: renderPicks,
+  'case-rows': renderCaseRows,
+  'skill-index': renderSkillIndex,
+  services: renderServices,
+  tools: renderTools,
+  'tech-stack': renderTechStack,
   about: renderAbout,
   skills: renderSkills,
   featured: renderFeatured,
@@ -42,6 +50,7 @@ initMobileMenu()
 initActiveSection()
 initContactForm()
 initVisits()
+initSyslog()
 
 // 3. Motion (text is split before reveals are observed)
 initSplitText()
@@ -50,6 +59,7 @@ initIntro()
 initReveal()
 initScroll()
 initHeroField()
+initGlobe()
 initCursor()
 initMagnetic()
 initGlow()

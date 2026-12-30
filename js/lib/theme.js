@@ -16,7 +16,7 @@ export function initTheme() {
   const apply = (theme) => {
     root.dataset.theme = theme
     btn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`)
-    $('meta[name="theme-color"]').content = theme === 'dark' ? '#04060b' : '#f4f7fb'
+    $('meta[name="theme-color"]').content = theme === 'dark' ? '#030506' : '#e9eeeb'
   }
   apply(isLight() ? 'light' : 'dark')
 

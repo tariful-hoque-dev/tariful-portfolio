@@ -30,7 +30,7 @@ const trendRow = (race, i) => {
 }
 
 const certificate = (r, i) => html`
-  <li class="cert ${i < 2 ? 'cert--wide' : ''}" data-reveal style="--i:${i}">
+  <li class="cert" data-reveal style="--i:${i}">
     <button class="shot__btn cert__btn" type="button" data-cert="${i}" data-cursor="View" data-glow
       aria-label="Open the certificate for ${r.event}, ${r.when}">
       <span class="shot__media cert__media">

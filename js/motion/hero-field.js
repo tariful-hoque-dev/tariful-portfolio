@@ -11,8 +11,8 @@ const LABELS = featured.pipeline.inputs
 const LINK_DIST = 130
 
 const INK = {
-  dark: { accent: '62, 224, 255', dot: '150, 200, 255', label: '190, 236, 255' },
-  light: { accent: '0, 106, 134', dot: '36, 87, 160', label: '0, 72, 92' },
+  dark: { accent: '74, 222, 155', dot: '150, 190, 178', label: '170, 236, 208' },
+  light: { accent: '4, 112, 74', dot: '70, 110, 95', label: '4, 84, 56' },
 }
 
 export function initHeroField() {
@@ -110,7 +110,7 @@ export function initHeroField() {
       }
     }
 
-    ctx.font = '500 11px "Geist Mono", ui-monospace, monospace'
+    ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace'
     for (const p of particles) {
       const alpha = Math.min(1, p.a + p.focus * 0.6)
       ctx.fillStyle = p.label ? `rgba(${ink.accent}, ${alpha})` : `rgba(${ink.dot}, ${alpha * 0.8})`
@@ -118,7 +118,7 @@ export function initHeroField() {
       ctx.arc(p.x, p.y, p.r + p.focus * 0.8, 0, Math.PI * 2)
       ctx.fill()
       if (p.label) {
-        ctx.fillStyle = `rgba(${ink.label}, ${0.28 + p.focus * 0.65})`
+        ctx.fillStyle = `rgba(${ink.label}, ${0.14 + p.focus * 0.76})`
         ctx.fillText(p.label, p.x + 7, p.y - 7)
       }
     }

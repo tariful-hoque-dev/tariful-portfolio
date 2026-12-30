@@ -73,7 +73,7 @@ function nodeMarkup(n) {
   const shape =
     n.kind === 'xai'
       ? html`<circle class="pipe-node__shape" cx="${cx}" cy="${cy}" r="${n.w / 2}" /><circle class="pipe-node__pulse" cx="${cx}" cy="${cy}" r="${n.w / 2}" />`
-      : html`<rect class="pipe-node__shape" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.h / 2}" />`
+      : html`<rect class="pipe-node__shape" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" />`
   return html`
     <g class="pipe-node pipe-node--${n.kind}" data-node="${n.id}" style="--stage:${n.stage}">
       ${shape}
@@ -107,18 +107,26 @@ export function renderFeatured(el) {
   mount(
     el,
     html`
-      <article class="case" id="project-${f.id}" data-glow>
+      <article class="case file box" id="project-${f.id}" data-glow>
+        <p class="file__bar" data-reveal><span class="file__index">${f.index}</span><span class="file__kicker">${f.kicker}</span></p>
         <div class="case__top">
-          <p class="case__kicker" data-reveal><span class="case__badge">${f.index}</span>${f.kicker}</p>
-          <h3 class="case__title" data-split="words">${f.title}</h3>
-          <p class="case__lede" data-reveal>${f.lede}</p>
+          <div class="case__intro" data-reveal>
+            <h3 class="file__title">${f.title}</h3>
+            <p class="file__summary">${f.lede}</p>
+            <p class="case__role">${f.role}</p>
+            <ul class="tag-list">${f.tags.map((t) => html`<li class="tag">${t}</li>`)}</ul>
+            <div class="link-row">${f.links.map((l, i) => iconLink(l, i === 0 ? 'link-chip link-chip--accent' : 'link-chip'))}</div>
+          </div>
+          <a class="file__media" href="${f.links[0].href}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-cursor="Open" data-reveal data-tilt>
+            <span class="file__urlbar"><span class="terminal__dots"><i></i><i></i><i></i></span><span class="file__url">${f.url}</span><span class="file__live"><i></i>Live</span></span>
+            <img src="${f.image.src}" alt="${f.image.alt}" width="${f.image.width}" height="${f.image.height}" loading="lazy" decoding="async" />
+          </a>
         </div>
 
         <div class="case__grid">
           <figure class="case__visual" data-reveal>
             <div class="pipeline" data-pipeline>${pipelineSVG(f.pipeline, false)}</div>
             <figcaption class="case__caption">
-              <span class="case__caption-dot" aria-hidden="true"></span>
               Pipeline from the capstone: 7 sensor readings → EPA AQI labels → 4 models compared → forest exported to JSON → live app. Hover a node to trace it.
             </figcaption>
           </figure>
@@ -132,23 +140,6 @@ export function renderFeatured(el) {
                 </div>`,
             )}
           </dl>
-        </div>
-
-        <a class="case__shot" href="${f.links[0].href}" target="_blank" rel="noopener noreferrer" tabindex="-1" data-cursor="Open" data-reveal data-tilt>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true">
-              <span class="browser__dots"><i></i><i></i><i></i></span>
-              <span class="browser__url">${f.url}</span>
-              <span class="browser__live"><i></i>Live</span>
-            </div>
-            <div class="browser__view"><img src="${f.image.src}" alt="${f.image.alt}" width="${f.image.width}" height="${f.image.height}" loading="lazy" decoding="async" /></div>
-          </div>
-        </a>
-
-        <div class="case__foot" data-reveal>
-          <p class="case__role">${f.role}</p>
-          <ul class="tag-list">${f.tags.map((t) => html`<li class="tag">${t}</li>`)}</ul>
-          <div class="link-row">${f.links.map((l) => iconLink(l, 'link-chip link-chip--accent'))}</div>
         </div>
       </article>`,
   )
