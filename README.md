@@ -2,7 +2,7 @@
 
 Personal portfolio of **Tariful Hoque**: CSE graduate (East West University, Dhaka) and IT Intern in the AI Integration & Cybersecurity wing at YSSE, working across AI-driven full-stack development, machine learning and UI/UX.
 
-**Live site:** <https://myupdatedpersonalportfoloiwebsite.netlify.app/>
+**Live site:** <https://tariful-portfolio.vercel.app/>
 
 ## What's inside
 
@@ -48,7 +48,7 @@ Edit the files in `js/data/` and reload the page. Gallery photos go in `assets/i
 
 ## Deploy
 
-It is a static site: no build command, and the output folder is the repository root. `netlify.toml` and `vercel.json` hold the security headers and caching for each host.
+Hosted on **Vercel**, which deploys every push to `main` automatically. It is a static site: no build command, and the output folder is the repository root. `vercel.json` holds the security headers and caching (`netlify.toml` does the same if the site is hosted on Netlify).
 
 ## Accessibility
 
