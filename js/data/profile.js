@@ -11,9 +11,11 @@ export const profile = {
   email: 'tarifulhoque347@gmail.com',
   phones: ['+880 1410-557842', '+880 1725-578425'],
   cv: 'assets/cv/Tariful_Hoque_CV.pdf',
-  // Contact form endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Leave empty
-  // and the form opens the visitor's email app instead.
-  formEndpoint: '',
+  // Contact form: messages go straight to the inbox through Web3Forms (free).
+  // The access key is made for public pages, it is not a secret. While it is
+  // empty the form opens the visitor's email app instead.
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formAccessKey: '',
   portrait: 'assets/img/portrait.webp',
   links: {
     linkedin: 'https://www.linkedin.com/in/tariful-hoque-582321259/',

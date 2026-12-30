@@ -30,16 +30,16 @@ function mailtoFallback(data) {
 }
 
 /**
- * With `profile.formEndpoint` set (a Formspree form URL, for example) the
- * message is posted there. Without it, or if the request fails, the
- * visitor's mail app opens with the message pre-filled.
+ * With `profile.formAccessKey` set the message goes straight to the inbox
+ * through Web3Forms. Without it, or if the request fails, the visitor's mail
+ * app opens with the message pre-filled, so nothing they wrote is lost.
  */
 export function initContactForm() {
   const form = $('[data-contact-form]')
   if (!form) return
   const status = $('[data-form-status]', form)
   const button = $('button[type="submit"]', form)
-  const fields = $$('input:not([name="_gotcha"]), textarea', form)
+  const fields = $$('input:not([name="botcheck"]), textarea', form)
 
   fields.forEach((f) =>
     f.addEventListener('blur', () => {
@@ -57,12 +57,19 @@ export function initContactForm() {
     }
 
     const data = new FormData(form)
-    if (!profile.formEndpoint) {
+    if (!profile.formAccessKey) {
       status.dataset.state = 'fallback'
       status.textContent = 'Opening your email app so you can send the message directly.'
       mailtoFallback(data)
       return
     }
+
+    // hidden field: people never fill it in, bots do
+    if (data.get('botcheck')) return
+    data.delete('botcheck')
+    data.set('access_key', profile.formAccessKey)
+    data.set('subject', `Portfolio message from ${data.get('name')}`)
+    data.set('from_name', 'Portfolio contact form')
 
     button.disabled = true
     form.classList.add('is-sending')
@@ -75,14 +82,15 @@ export function initContactForm() {
         headers: { Accept: 'application/json' },
         body: data,
       })
-      if (!res.ok) throw new Error(`Form endpoint returned ${res.status}`)
+      const reply = await res.json().catch(() => ({}))
+      if (!res.ok || !reply.success) throw new Error(`Form endpoint returned ${res.status}`)
       form.reset()
       fields.forEach((f) => f.removeAttribute('aria-invalid'))
       status.dataset.state = 'success'
       status.textContent = 'Thanks! Your message has been sent. I will get back to you by email.'
     } catch {
       status.dataset.state = 'fallback'
-      status.textContent = 'Opening your email app so you can send the message directly.'
+      status.textContent = 'That did not go through. Opening your email app so you can send it directly.'
       mailtoFallback(data)
     } finally {
       button.disabled = false

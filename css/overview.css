@@ -567,7 +567,58 @@
   color: var(--accent);
 }
 
-.hero__visits.is-bumped b {
+.hero__visits .status-dot {
+  margin-left: 8px;
+  vertical-align: 0.1em;
+}
+
+.visits {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+}
+
+.visits__label {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6875rem;
+  color: var(--text-2);
+}
+
+.visits__total {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.visits__today {
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+.visits__today b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* the dot pulses only while the counter is connected */
+[data-visits]:not(.is-live) .status-dot {
+  background: var(--text-3);
+}
+
+[data-visits]:not(.is-live) .status-dot::after {
+  display: none;
+}
+
+.is-bumped [data-visits-count] {
   animation: bump 0.7s var(--ease-out);
 }
 

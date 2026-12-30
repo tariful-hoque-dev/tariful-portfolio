@@ -74,7 +74,7 @@ function fireflies(scene, count) {
 }
 
 export async function launch(ui) {
-  recordVisit().catch(() => {}) // the walk counts as a portfolio visit too
+  recordVisit() // the walk counts as a portfolio visit too
 
   const params = new URLSearchParams(location.search)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches

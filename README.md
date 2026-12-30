@@ -30,7 +30,7 @@ Plain **HTML, CSS and vanilla JavaScript (ES modules)**. No framework, no build 
 | `js/walk/` | The 3D walk: scene, avatar, boat, audio, script |
 | `css/` | `base` (tokens, dark and light theme), `shell` (header, panels, footer), `overview` (first screen), `sections`, `work` (projects), `motion`, `walk` |
 
-External resources: Google Fonts, Three.js r160 from jsDelivr (3D page only) and the free Abacus API (visit counter).
+External resources: Google Fonts, Three.js r160 from jsDelivr (3D page only), the free Abacus API (visit counter) and Web3Forms (contact form, once `formAccessKey` is set in `js/data/profile.js`).
 
 ## Run locally
 

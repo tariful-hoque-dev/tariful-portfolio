@@ -206,7 +206,7 @@
           <div class="hero__scanline" aria-hidden="true"></div>
 
           <div class="hero__copy">
-            <p class="hero__boot" data-intro style="--d: 0" aria-hidden="true"><span>&gt; Initializing_portfolio.exe</span><span>&gt; Status: <b>Online</b></span></p>
+            <p class="hero__boot" data-intro style="--d: 0" aria-hidden="true"><span>&gt; Initializing_portfolio.exe</span><span>&gt; Status: <b>Online</b></span><span class="hero__visits" data-visits hidden>&gt; Live_visits: <b data-visits-count>0</b><i class="status-dot"></i></span></p>
 
             <h1 class="hero__title" id="hero-title">
               <span class="hero__line" data-split="chars" data-intro-split style="--d: 1">Tariful</span>
@@ -312,8 +312,12 @@
             <ol class="syslog__lines" data-syslog>
               <li><time></time><span>Portfolio initialized</span></li>
               <li><time></time><span data-syslog-loaded></span></li>
-              <li class="hero__visits" data-visits hidden><time></time><span><b data-visits-count>0</b> <span data-visits-word>portfolio visits</span></span></li>
             </ol>
+            <div class="visits" data-visits hidden>
+              <p class="visits__label"><i class="status-dot" aria-hidden="true"></i>Live portfolio visits</p>
+              <p class="visits__total" data-visits-count>0</p>
+              <p class="visits__today" data-visits-today-row hidden><b data-visits-today>0</b> today</p>
+            </div>
           </div>
           <div class="techstack">
             <p class="prompt-label">Tech_stack</p>
@@ -473,7 +477,7 @@
         <p class="contact__lede">Questions about my work, or an opportunity in full-stack, AI integration or software development? I'd be glad to hear from you.</p>
         <p class="contact__signal"><span class="status-dot" aria-hidden="true"></span>Channel open · based in Dhaka (GMT+6)</p>
             <form class="contact-form" name="contact" method="POST" data-contact-form novalidate>
-              <p class="sr-only"><label>Leave this field empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+              <p class="sr-only"><label>Leave this field empty <input name="botcheck" tabindex="-1" autocomplete="off" /></label></p>
 
               <div class="field">
                 <label for="cf-name">Your name</label>

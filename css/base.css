@@ -558,7 +558,7 @@ strong {
   text-decoration: underline;
 }
 
-.no-js .hero__visits,
+.no-js [data-visits],
 .no-js .noscript + * {
   display: none;
 }
