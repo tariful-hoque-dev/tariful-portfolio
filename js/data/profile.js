@@ -10,7 +10,7 @@ export const profile = {
   degree: 'B.Sc. in Computer Science & Engineering',
   email: 'tarifulhoque347@gmail.com',
   phones: ['+880 1410-557842', '+880 1725-578425'],
-  cv: 'assets/cv/Tariful_Hoque_CV.pdf',
+  cv: 'assets/cv/Tariful_Hoque_CV.pdf?v=2',
   // Contact form: messages go straight to the inbox through my own Google
   // Apps Script (scripts/contact-form.gs), the ".../exec" web app URL. While
   // it is empty the form opens the visitor's email app instead.
