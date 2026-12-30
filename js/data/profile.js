@@ -11,11 +11,10 @@ export const profile = {
   email: 'tarifulhoque347@gmail.com',
   phones: ['+880 1410-557842', '+880 1725-578425'],
   cv: 'assets/cv/Tariful_Hoque_CV.pdf',
-  // Contact form: messages go straight to the inbox through Web3Forms (free).
-  // The access key is made for public pages, it is not a secret. While it is
-  // empty the form opens the visitor's email app instead.
-  formEndpoint: 'https://api.web3forms.com/submit',
-  formAccessKey: '',
+  // Contact form: messages go straight to the inbox through my own Google
+  // Apps Script (scripts/contact-form.gs), the ".../exec" web app URL. While
+  // it is empty the form opens the visitor's email app instead.
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbzRveDC-NY3A4zEZsiVGIFOosYkBQ1NaTvz8dJ6-Vfvu6YQpXD8iYv6GuR4ztMUzzzlGQ/exec',
   portrait: 'assets/img/portrait.webp',
   links: {
     linkedin: 'https://www.linkedin.com/in/tariful-hoque-582321259/',

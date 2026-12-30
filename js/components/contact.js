@@ -30,8 +30,8 @@ function mailtoFallback(data) {
 }
 
 /**
- * With `profile.formAccessKey` set the message goes straight to the inbox
- * through Web3Forms. Without it, or if the request fails, the visitor's mail
+ * With `profile.formEndpoint` set the message goes straight to the inbox
+ * through a Google Apps Script web app. Without it, or if the request fails, the visitor's mail
  * app opens with the message pre-filled, so nothing they wrote is lost.
  */
 export function initContactForm() {
@@ -57,7 +57,7 @@ export function initContactForm() {
     }
 
     const data = new FormData(form)
-    if (!profile.formAccessKey) {
+    if (!profile.formEndpoint) {
       status.dataset.state = 'fallback'
       status.textContent = 'Opening your email app so you can send the message directly.'
       mailtoFallback(data)
@@ -66,10 +66,6 @@ export function initContactForm() {
 
     // hidden field: people never fill it in, bots do
     if (data.get('botcheck')) return
-    data.delete('botcheck')
-    data.set('access_key', profile.formAccessKey)
-    data.set('subject', `Portfolio message from ${data.get('name')}`)
-    data.set('from_name', 'Portfolio contact form')
 
     button.disabled = true
     form.classList.add('is-sending')
@@ -79,8 +75,8 @@ export function initContactForm() {
     try {
       const res = await fetch(profile.formEndpoint, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
+        // form-encoded, so the browser sends it without a preflight request
+        body: new URLSearchParams(data),
       })
       const reply = await res.json().catch(() => ({}))
       if (!res.ok || !reply.success) throw new Error(`Form endpoint returned ${res.status}`)
